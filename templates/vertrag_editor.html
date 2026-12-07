@@ -306,6 +306,7 @@ a.kgae-knopf { display: inline-block; text-decoration: none; }
                             <input type="hidden" id="kgve_zeitplan" data-feld="zeitplan">
                             <input class="kgae-in" id="kgve_wochentage" data-feld="wochentage" placeholder="z. B. Montag, Mittwoch und Freitag" style="margin-top:8px"></div>
                         <div class="kgae-f w6"><label for="kgve_zeiten">Die Arbeiten werden jeweils … durchgeführt</label><input class="kgae-in" id="kgve_zeiten" data-feld="zeiten" placeholder="z. B. montags, mittwochs und freitags ab 17:00 Uhr"></div>
+                        <div class="kgae-f w6"><label for="kgve_kuendigung_abweichend">Sonderregel statt § 2 Abs. 2 (3 Monate Kündigung) – wird fett gedruckt, leer = Standard</label><input class="kgae-in" id="kgve_kuendigung_abweichend" data-feld="kuendigung_abweichend" placeholder="z. B. Der Vertrag ist befristet und verliert seine Gültigkeit, sobald … Eine Kündigungsfrist entfällt."></div>
                     </div>
                 </div>
 
@@ -566,7 +567,7 @@ a.kgae-knopf { display: inline-block; text-decoration: none; }
     function vorschauUrl(f) {
         const p = new URLSearchParams();
         ['firma', 'ansprechpartner', 'adresse', 'plz', 'ort', 'email', 'telefon', 'startdatum', 'wochentage', 'zeiten', 'datum', 'probezeit',
-         'objekt_anders', 'objekt_adresse', 'objekt_plz', 'objekt_ort'].forEach(k => p.set(k, f[k] || ''));
+         'objekt_anders', 'objekt_adresse', 'objekt_plz', 'objekt_ort', 'kuendigung_abweichend'].forEach(k => p.set(k, f[k] || ''));
         f.positionen.forEach((x, i) => { p.set('l' + (i + 1), x.text); p.set('e' + (i + 1), x.einheit); p.set('p' + (i + 1), x.preis); });
         return '/vertrag/editor/vorschau?' + p.toString();
     }

@@ -21,7 +21,8 @@ MWST = ae.MWST
 TAGE = [("Mo", "Montag", "montags"), ("Di", "Dienstag", "dienstags"), ("Mi", "Mittwoch", "mittwochs"),
         ("Do", "Donnerstag", "donnerstags"), ("Fr", "Freitag", "freitags"), ("Sa", "Samstag", "samstags"), ("So", "Sonntag", "sonntags")]
 FELDER = ("firma", "ansprechpartner", "adresse", "plz", "ort", "email", "telefon", "startdatum", "wochentage", "zeiten", "datum", "zeitplan", "probezeit",
-          "schluessel", "schluessel_datum", "objekt_anders", "objekt_adresse", "objekt_plz", "objekt_ort")
+          "schluessel", "schluessel_datum", "objekt_anders", "objekt_adresse", "objekt_plz", "objekt_ort",
+          "kuendigung_abweichend")  # Sonderregel statt § 2 Abs. 2 (z. B. befristet) – leer = Standardtext
 PROBEZEITEN = ("1 Monat", "2 Monate", "3 Monate")
 BUERO_ORT = "Duisburg"  # Verträge werden im KG-Büro Duisburg erstellt
 
@@ -101,7 +102,7 @@ def _sauber(f):
                     "preis": _txt(p.get("preis"))[:20], "netto": _txt(p.get("netto"))[:20]})
     while len(pos) < 4:
         pos.append({"text": "", "einheit": "monatlich", "preis": "", "netto": ""})
-    aus = {k: _txt(f.get(k))[:300] for k in FELDER}
+    aus = {k: _txt(f.get(k))[:600 if k == "kuendigung_abweichend" else 300] for k in FELDER}
     aus["positionen"] = pos
     return aus
 
@@ -194,6 +195,7 @@ def vorlage_vars(f):
         "Objekt": f["firma"], "Kunde": f["ansprechpartner"], "Adresse": f["adresse"], "Plz": f["plz"], "Ort": f["ort"],
         "Datum": f["datum"] or _heute(), "Startdatum": f["startdatum"], "Wochentagen": f["wochentage"], "Zeiten": f["zeiten"],
         "Probezeit": f["probezeit"] if f["probezeit"] in PROBEZEITEN else PROBEZEITEN[0],
+        "KuendigungAbweichend": f.get("kuendigung_abweichend", "").replace("**", "").strip(),  # ersetzt § 2 Abs. 2, fett
         "ObjektAdresse": o_adresse, "ObjektPlz": o_plz, "ObjektOrt": o_ort,  # Seite 1 „wird über folgendes Objekt: …“
         "BueroOrt": BUERO_ORT,  # Ort der Erstellung (oben rechts) und Unterschrift Auftragnehmer; Auftraggeber unterschreibt mit seinem Ort
         "leistungen_satz": [p["text"] for p in f["positionen"][:3] if _hat_text(p["text"])],
