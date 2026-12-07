@@ -847,7 +847,7 @@ body {
 
                     <hr style="margin:10px 0;">
 
-                    <div><b>Ausführungszeitraum</b> {{Ausführungszeitraum}}</div>
+                    <div><b>Ausführungszeitraum</b> {# **Text** im Editor = fett #}{% for teil in ((Ausführungszeitraum or '')|string).split('**') %}{% if loop.index is even %}<b>{{ teil }}</b>{% else %}{{ teil }}{% endif %}{% endfor %}</div>
                     <div><b>Zahlungsbedingungen</b> 7 Tage nach Erhalt bzw. SEPA Lastschrift</div>
                     <div><b>Gültigkeit des Angebots</b> 1 Woche</div>
                 </div>
